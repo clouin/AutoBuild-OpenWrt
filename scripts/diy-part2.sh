@@ -103,12 +103,20 @@ fi
 
 # 5. Customize luci-app-zerotier (Menu location)
 LUCI_ZEROTIER_DIR="feeds/luci/applications/luci-app-zerotier"
-
-# 5.1 Modify the menu location for luci-app-zerotier
 LUCI_ZEROTIER_MENU_PATH="$LUCI_ZEROTIER_DIR/root/usr/share/luci/menu.d/luci-app-zerotier.json"
 if [ -f "$LUCI_ZEROTIER_MENU_PATH" ]; then
   sed -i 's|admin/vpn/zerotier|admin/services/zerotier|g' "$LUCI_ZEROTIER_MENU_PATH"
   info "Modified luci-app-zerotier menu location to 'Services' in $LUCI_ZEROTIER_MENU_PATH."
 else
   warn "Menu JSON file not found: $LUCI_ZEROTIER_MENU_PATH."
+fi
+
+# 6. Customize luci-app-tailscale-community (Menu location)
+LUCI_TAILSCALE_DIR="feeds/luci/applications/luci-app-tailscale-community"
+LUCI_TAILSCALE_MENU_PATH="$LUCI_TAILSCALE_DIR/root/usr/share/luci/menu.d/luci-app-tailscale-community.json"
+if [ -f "$LUCI_TAILSCALE_MENU_PATH" ]; then
+  sed -i 's|admin/vpn/tailscale|admin/services/tailscale|g' "$LUCI_TAILSCALE_MENU_PATH"
+  info "Modified luci-app-tailscale-community menu location to 'Services' in $LUCI_TAILSCALE_MENU_PATH."
+else
+  warn "Menu JSON file not found: $LUCI_TAILSCALE_MENU_PATH."
 fi
