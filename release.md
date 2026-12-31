@@ -8,11 +8,6 @@
 | ------- | ------- | ----------- |
 {{PLUGIN_TABLE}}
 
-## Theme & UI
-
-- **Argon Theme**: Modern, responsive interface with dark mode and customizable layout.
-
-
 ## Use Cases
 
 Designed for users needing advanced network management and security, such as home networks, corporate LANs, and remote work environments.
